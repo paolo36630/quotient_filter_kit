@@ -41,3 +41,10 @@ heuristic for that decision.
 Two filters with different `salt` values will not agree on membership. That is
 intentional, but it means a filter cannot be shared across processes unless the
 salt is shared too.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
